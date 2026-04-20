@@ -1,0 +1,106 @@
+@model _66063709_poramat.Models.Event
+@{
+    ViewData["Title"] = "แก้ไขอีเว้นท์";
+}
+
+<div class="container-fluid px-0">
+    <div class="mb-4">
+        <a asp-action="Index" class="text-decoration-none text-muted mb-2 d-inline-block">
+            <i class="bi bi-arrow-left me-1"></i>กลับไปหน้ารายการ
+        </a>
+        <h2 class="fw-bold">แก้ไขข้อมูลอีเว้นท์</h2>
+        <p class="text-muted">ID: @Model.Id - @Model.Title</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <form asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label asp-for="Title" class="form-label fw-semibold">ชื่ออีเว้นท์</label>
+                            <input asp-for="Title" class="form-control" required />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="Description" class="form-label fw-semibold">รายละเอียด</label>
+                            <textarea asp-for="Description" class="form-control" rows="4" required></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Date" class="form-label fw-semibold">วันที่จัดงาน</label>
+                            <input asp-for="Date" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Location" class="form-label fw-semibold">สถานที่จัดงาน</label>
+                            <input asp-for="Location" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Category" class="form-label fw-semibold">หมวดหมู่</label>
+                            <select asp-for="Category" class="form-select">
+                                <option value="Exhibition">Exhibition (นิทรรศการ)</option>
+                                <option value="Concert">Concert (คอนเสิร์ต)</option>
+                                <option value="Tech">Tech (เทคโนโลยี)</option>
+                                <option value="Seminar">Seminar (สัมมนา)</option>
+                                <option value="Other">Other (อื่นๆ)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Status" class="form-label fw-semibold">สถานะ</label>
+                            <select asp-for="Status" class="form-select">
+                                <option value="Upcoming">Upcoming (เร็วๆ นี้)</option>
+                                <option value="Active">Active (กำลังจัดงาน)</option>
+                                <option value="Coming Soon">Coming Soon (เร็วๆ นี้)</option>
+                                <option value="Ended">Ended (สิ้นสุดแล้ว)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="ImageUrl" class="form-label fw-semibold">URL รูปภาพหน้าปก</label>
+                            <input asp-for="ImageUrl" class="form-control" required />
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="FloorPlanImageUrl" class="form-label fw-semibold">URL รูปผังงาน (ถ้ามี)</label>
+                            <input asp-for="FloorPlanImageUrl" class="form-control" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="EndDate" class="form-label fw-semibold text-danger">วันที่สิ้นสุดงาน (สำหรับลบอัตโนมัติ)</label>
+                            <input asp-for="EndDate" type="date" class="form-control border-danger border-opacity-25" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Organizer" class="form-label fw-semibold">ชื่อผู้จัดงาน</label>
+                            <input asp-for="Organizer" class="form-control" placeholder="เช่น Organizer Professional" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Price" class="form-label fw-semibold">ราคาตั๋ว (บาท)</label>
+                            <input asp-for="Price" type="number" step="0.01" class="form-control" required />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="Capacity" class="form-label fw-semibold">จำนวนที่นั่ง/ตั๋วทั้งหมด</label>
+                            <input asp-for="Capacity" type="number" class="form-control" required />
+                        </div>
+
+                        <div class="col-12 mt-4 pt-2">
+                            <button type="submit" class="btn btn-primary px-5 py-2 rounded-pill fw-bold shadow-sm">
+                                <i class="bi bi-save me-2"></i>บันทึกการแก้ไข
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2 ms-2 rounded-pill">ยกเลิก</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

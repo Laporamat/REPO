@@ -1,0 +1,108 @@
+@{
+    ViewData["Title"] = "ระบบชำระเงินร้านค้า";
+}
+
+<div class="container-fluid px-0">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-body p-5">
+                    <h2 class="fw-bold mb-4 text-center text-primary">💰 ระบบชำระเงินสำหรับร้านค้า</h2>
+                    
+                    <div class="alert alert-info mb-4">
+                        <i class="bi bi-info-circle me-2"></i>
+                        <strong>เลือกใช้โปรโมชั่นที่ได้รับจาก Admin เพื่อรับส่วนลด</strong>
+                    </div>
+
+                    <form asp-controller="Shop" asp-action="ProcessPayment" method="post">
+                        <div class="row g-4">
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">เลือกโปรโมชั่นที่ต้องการใช้</label>
+                                <select name="promotionId" class="form-select form-select-lg">
+                                    <option value="">-- ไม่ใช้โปรโมชั่น --</option>
+                                    @if (ViewBag.Promotions != null)
+                                    {
+                                        foreach (var promo in (IEnumerable<_66063709_poramat.Models.Promotion>)ViewBag.Promotions)
+                                        {
+                                            <option value="@promo.Id">
+                                                @promo.Title (@(promo.PromotionType == "Percentage" ? $"{promo.DiscountValue.ToString("G29")}%" : 
+                                                              promo.PromotionType == "Fixed" ? $"{promo.DiscountValue.ToString("N0")} บาท" : 
+                                                              $"จ่ายเต็มลด {promo.DiscountValue.ToString("G29")}%"))
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">ยอดเงินที่ต้องชำระ (บาท)</label>
+                                <input type="number" name="amount" class="form-control form-control-lg" placeholder="ระบุยอดเงิน" required step="0.01" />
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">ช่องทางการชำระเงิน</label>
+                                <select name="method" class="form-select form-select-lg" required>
+                                    <option value="CreditCard">บัตรเครดิต / เดบิต</option>
+                                    <option value="QR">Thai QR Payment</option>
+                                    <option value="BankTransfer">โอนผ่านธนาคาร</option>
+                                    <option value="EWallet">E-Wallet (TrueMoney, ShopeePay)</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="form-label fw-bold">แผนการชำระเงิน</label>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="form-check card p-3 transition-hover border-primary">
+                                            <input class="form-check-input" type="radio" name="installments" id="fullPay" value="1" checked>
+                                            <label class="form-check-label w-100" for="fullPay">
+                                                <div class="fw-bold">ชำระเต็มจำนวน</div>
+                                                <small class="text-success">รับส่วนลดตามโปรโมชั่น</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check card p-3 transition-hover">
+                                            <input class="form-check-input" type="radio" name="installments" id="3months" value="3">
+                                            <label class="form-check-label w-100" for="3months">
+                                                <div class="fw-bold">ผ่อน 3 งวด</div>
+                                                <small class="text-muted">ไม่มีส่วนลด</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check card p-3 transition-hover">
+                                            <input class="form-check-input" type="radio" name="installments" id="6months" value="6">
+                                            <label class="form-check-label w-100" for="6months">
+                                                <div class="fw-bold">ผ่อน 6 งวด</div>
+                                                <small class="text-muted">ไม่มีส่วนลด</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 mt-5 shadow-sm">
+                            <i class="bi bi-credit-card me-2"></i>ยืนยันการชำระเงิน
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-hover {
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+    .transition-hover:hover {
+        background-color: #f8f9fa;
+        border-color: #0d6efd;
+    }
+    .form-check-input:checked + .form-check-label {
+        color: #0d6efd;
+    }
+</style>

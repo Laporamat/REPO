@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "ติดต่อเรา";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold">ติดต่อเรา</h1>
+        <p class="text-muted lead">มีคำถามหรือต้องการคำแนะนำ? ทีมงานของเราพร้อมช่วยเหลือคุณ</p>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-primary text-white">
+                <h3 class="fw-bold mb-4">ข้อมูลการติดต่อ</h3>
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-white bg-opacity-25 p-3 rounded-circle me-3">
+                        <i class="bi bi-geo-alt-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="small opacity-75">ที่อยู่</div>
+                        <div class="fw-bold">123 อาคารออฟฟิศ ถนนสุขุมวิท กรุงเทพฯ 10110</div>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-white bg-opacity-25 p-3 rounded-circle me-3">
+                        <i class="bi bi-telephone-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="small opacity-75">โทรศัพท์</div>
+                        <div class="fw-bold">02-123-4567, 081-234-5678</div>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-white bg-opacity-25 p-3 rounded-circle me-3">
+                        <i class="bi bi-envelope-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <div class="small opacity-75">อีเมล</div>
+                        <div class="fw-bold">contact@accessorganizer.com</div>
+                    </div>
+                </div>
+                <div class="mt-auto pt-5">
+                    <h5 class="fw-bold mb-3">ติดตามเรา</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-line"></i></a>
+                        <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <h3 class="fw-bold mb-4 text-dark">ส่งข้อความถึงเรา</h3>
+                <form>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">ชื่อ-นามสกุล</label>
+                            <input type="text" class="form-control rounded-3 py-2" placeholder="กรอกชื่อของคุณ">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">อีเมล</label>
+                            <input type="email" class="form-control rounded-3 py-2" placeholder="example@email.com">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">หัวข้อ</label>
+                            <input type="text" class="form-control rounded-3 py-2" placeholder="สอบถามเรื่องการจองตั๋ว">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted">ข้อความ</label>
+                            <textarea class="form-control rounded-3 py-2" rows="5" placeholder="ระบุรายละเอียดที่ต้องการสอบถาม..."></textarea>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-primary rounded-pill px-5 py-3 fw-bold w-100 shadow-sm">ส่งข้อความ</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,151 @@
+@model IEnumerable<_66063709_poramat.Models.Transaction>
+@{
+    ViewData["Title"] = "ประวัติการจองและชำระเงิน";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-0">📜 ประวัติการทำรายการ</h2>
+            <p class="text-muted small mb-0">ดูรายการจองตั๋วและธุรกรรมทั้งหมดของคุณ</p>
+        </div>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary rounded-pill px-4 shadow-sm">
+            <i class="bi bi-plus-lg me-2"></i>จองเพิ่ม
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success border-0 shadow-sm rounded-4 mb-4 d-flex align-items-center alert-dismissible fade show">
+            <i class="bi bi-check-circle-fill me-3 fs-4"></i>
+            <div>@TempData["Success"]</div>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="card border-0 shadow-sm rounded-4 py-5">
+            <div class="text-center py-5">
+                <i class="bi bi-receipt fs-1 text-muted opacity-25 d-block mb-3"></i>
+                <h5 class="text-muted">ยังไม่มีประวัติการทำรายการ</h5>
+                <p class="small text-muted mb-4">เริ่มค้นหาอีเว้นท์ที่น่าสนใจและจองตั๋วใบแรกของคุณวันนี้</p>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary rounded-pill px-5 fw-bold">ดูอีเว้นท์ทั้งหมด</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4 py-3 border-0 small text-uppercase fw-bold text-muted">วันที่ทำรายการ</th>
+                            <th class="py-3 border-0 small text-uppercase fw-bold text-muted text-center">ประเภท</th>
+                            <th class="py-3 border-0 small text-uppercase fw-bold text-muted">รายการ / อีเว้นท์</th>
+                            <th class="py-3 border-0 small text-uppercase fw-bold text-muted">ช่องทางชำระเงิน</th>
+                            <th class="py-3 border-0 small text-uppercase fw-bold text-muted text-end pe-4">ยอดสุทธิ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-bold text-dark">@item.TransactionDate.ToString("dd MMM yyyy")</div>
+                                    <div class="small text-muted">@item.TransactionDate.ToString("HH:mm") น.</div>
+                                </td>
+                                <td class="text-center">
+                                    @if (item.TransactionType == "Ticket")
+                                    {
+                                        <span class="badge bg-primary-subtle text-primary border border-primary border-opacity-10 rounded-pill px-3 py-1">🎟️ จองตั๋ว</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning-subtle text-warning-emphasis border border-warning border-opacity-25 rounded-pill px-3 py-1">🏪 เช่าบูธ</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="fw-bold text-dark">@(item.Event?.Title ?? "รายการทั่วไป")</div>
+                                    <div class="small text-muted text-truncate" style="max-width: 250px;">@item.Details</div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        @if (item.PaymentMethod == "QR") { <i class="bi bi-qr-code me-2 text-primary"></i> }
+                                        else if (item.PaymentMethod == "CreditCard") { <i class="bi bi-credit-card me-2 text-info"></i> }
+                                        <span class="small fw-semibold">@item.PaymentMethod</span>
+                                    </div>
+                                    @if (item.Installments > 1)
+                                    {
+                                        <span class="badge bg-info bg-opacity-10 text-info small mt-1" style="font-size: 0.65rem;">ผ่อน @item.Installments งวด</span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="fw-bold text-primary">฿@item.FinalAmount.ToString("N2")</div>
+                                    @if (item.Discount > 0)
+                                    {
+                                        <div class="small text-muted text-decoration-line-through" style="font-size: 0.75rem;">฿@item.Amount.ToString("N2")</div>
+                                    }
+                                    @if (item.TransactionType == "Ticket")
+                                    {
+                                        <div class="d-flex flex-column align-items-end gap-1 mt-2">
+                                            <a asp-action="TicketDetail" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary rounded-pill px-3 @(item.Status == "Cancelled" ? "disabled opacity-50" : "")">
+                                                <i class="bi bi-ticket-perforated me-1"></i>ดูตั๋ว
+                                            </a>
+                                            @if (item.Status != "Cancelled")
+                                            {
+                                                <button type="button" class="btn btn-sm btn-outline-danger border-0 small text-decoration-none p-0 cancel-booking-btn" data-id="@item.Id">
+                                                    ยกเลิกการจอง
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 py-1 mt-1">ยกเลิกแล้ว</span>
+                                            }
+                                        </div>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('.cancel-booking-btn').click(function() {
+                const id = $(this).data('id');
+                if (confirm('คุณแน่ใจหรือไม่ว่าต้องการยกเลิกการจองนี้?')) {
+                    $.ajax({
+                        url: '/Booking/CancelBooking',
+                        type: 'POST',
+                        data: { id: id },
+                        success: function(response) {
+                            if (response.success) {
+                                alert(response.message);
+                                location.reload();
+                            } else {
+                                alert(response.message);
+                            }
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}
+
+<style>
+    .table-hover tbody tr:hover {
+        background-color: rgba(13, 110, 253, 0.02);
+    }
+    .badge {
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
+</style>

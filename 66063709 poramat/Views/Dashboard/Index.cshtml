@@ -1,0 +1,164 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var totalSales = (decimal)ViewBag.TotalSales;
+    var totalUsers = (int)ViewBag.TotalUsers;
+    var totalEvents = (int)ViewBag.TotalEvents;
+    var recentTransactions = ViewBag.RecentTransactions as IEnumerable<_66063709_poramat.Models.Transaction>;
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">🚀 Admin Dashboard</h2>
+        <div class="text-muted small">อัปเดตล่าสุด: @DateTime.Now.ToString("dd MMM yyyy HH:mm")</div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-primary text-white h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="opacity-75 small text-uppercase fw-bold tracking-wider">Total Sales</div>
+                    <i class="bi bi-cash-stack fs-4"></i>
+                </div>
+                <h2 class="fw-bold mb-1">฿@totalSales.ToString("N2")</h2>
+                <div class="small opacity-75 mt-2"><i class="bi bi-arrow-up-short"></i> +12% from last month</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-dark text-white h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="opacity-75 small text-uppercase fw-bold tracking-wider">Active Users</div>
+                    <i class="bi bi-people fs-4"></i>
+                </div>
+                <h2 class="fw-bold mb-1">@totalUsers</h2>
+                <div class="small opacity-75 mt-2"><i class="bi bi-person-plus-fill me-1"></i> New users today: 5</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white border border-light h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="text-muted small text-uppercase fw-bold tracking-wider">Total Events</div>
+                    <i class="bi bi-calendar-event fs-4 text-primary"></i>
+                </div>
+                <h2 class="fw-bold mb-1 text-dark">@totalEvents</h2>
+                <div class="small text-muted mt-2">Active & Upcoming events</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Recent Transactions -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                <div class="card-header bg-white border-0 py-3 ps-4 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold mb-0">ธุรกรรมล่าสุด</h5>
+                    <a asp-controller="Event" asp-action="SalesReport" class="btn btn-sm btn-light rounded-pill px-3">ดูทั้งหมด</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4 py-3 border-0 small text-uppercase text-muted">ลูกค้า</th>
+                                <th class="py-3 border-0 small text-uppercase text-muted">อีเว้นท์</th>
+                                <th class="py-3 border-0 small text-uppercase text-muted">จำนวนเงิน</th>
+                                <th class="py-3 border-0 small text-uppercase text-muted text-center">สถานะ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (recentTransactions != null)
+                            {
+                                foreach (var item in recentTransactions)
+                                {
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="fw-bold text-dark">@(item?.Username ?? "Unknown")</div>
+                                            <div class="small text-muted">@item?.TransactionDate.ToString("dd MMM HH:mm")</div>
+                                        </td>
+                                        <td>
+                                            <div class="small fw-semibold text-dark">@(item?.Event?.Title ?? "N/A")</div>
+                                            <div class="small text-muted">@item?.PaymentMethod</div>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-primary">฿@(item?.FinalAmount.ToString("N2") ?? "0.00")</div>
+                                        </td>
+                                        <td class="text-center">
+                                            @if (item?.Status == "Completed")
+                                            {
+                                                <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3">สำเร็จ</span>
+                                            }
+                                            else if (item?.Status == "Cancelled")
+                                            {
+                                                <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3">ยกเลิก</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning bg-opacity-10 text-warning rounded-pill px-3">รอการตรวจสอบ</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-light">
+                <h5 class="fw-bold mb-4">ทางลัดจัดการระบบ</h5>
+                <div class="d-grid gap-3">
+                    <a asp-controller="Event" asp-action="Create" class="btn btn-white shadow-sm rounded-3 py-3 text-start d-flex align-items-center px-4">
+                        <div class="bg-primary bg-opacity-10 p-2 rounded-2 me-3">
+                            <i class="bi bi-calendar-plus text-primary fs-5"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold text-dark">สร้างอีเว้นท์ใหม่</div>
+                            <div class="small text-muted">จัดการตั๋วและสถานที่</div>
+                        </div>
+                    </a>
+                    <a asp-controller="Event" asp-action="Index" class="btn btn-white shadow-sm rounded-3 py-3 text-start d-flex align-items-center px-4">
+                        <div class="bg-success bg-opacity-10 p-2 rounded-2 me-3">
+                            <i class="bi bi-calendar-check text-success fs-5"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold text-dark">จัดการอีเว้นท์ทั้งหมด</div>
+                            <div class="small text-muted">แก้ไข หรือ ลบรายการอีเว้นท์</div>
+                        </div>
+                    </a>
+                    <a asp-controller="Promotion" asp-action="Create" class="btn btn-white shadow-sm rounded-3 py-3 text-start d-flex align-items-center px-4">
+                        <div class="bg-warning bg-opacity-10 p-2 rounded-2 me-3">
+                            <i class="bi bi-tag text-warning fs-5"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold text-dark">เพิ่มโปรโมชั่น</div>
+                            <div class="small text-muted">สร้างโค้ดส่วนลด</div>
+                        </div>
+                    </a>
+                    <a asp-controller="User" asp-action="AddUser" class="btn btn-white shadow-sm rounded-3 py-3 text-start d-flex align-items-center px-4">
+                        <div class="bg-info bg-opacity-10 p-2 rounded-2 me-3">
+                            <i class="bi bi-person-plus text-info fs-5"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold text-dark">เพิ่มผู้ใช้งาน</div>
+                            <div class="small text-muted">เพิ่ม Admin หรือ Organizer</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-white {
+        background: white;
+        border: 1px solid rgba(0,0,0,0.05);
+        transition: all 0.2s;
+    }
+    .btn-white:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.05) !important;
+    }
+</style>

@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Organizer Professional</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #0d6efd;
+            --bg-body: #ffffff;
+            --bg-alt: #f8f9fa;
+            --text-main: #1a1a1a;
+            --text-muted: #6c757d;
+            --border-color: #eeeeee;
+            --nav-height: 70px;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding-top: var(--nav-height);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6, .brand {
+            font-family: 'Kanit', sans-serif;
+        }
+
+        /* Top Navigation */
+        .navbar-custom {
+            height: var(--nav-height);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link-custom {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--accent);
+        }
+
+        .nav-link-custom.active {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .nav-link-custom.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        /* Dropdown Styles */
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            padding: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-item {
+            border-radius: 8px;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--bg-alt);
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .dropdown-item i {
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+            opacity: 0.7;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            background: var(--bg-alt);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .user-profile-btn:hover {
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-color: var(--accent);
+        }
+
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .dropdown-toggle::after {
+            display: inline-block;
+            margin-left: 0.5em;
+            vertical-align: 0.255em;
+            content: "";
+            border-top: 0.3em solid;
+            border-right: 0.3em solid transparent;
+            border-bottom: 0;
+            border-left: 0.3em solid transparent;
+            transition: transform 0.2s;
+        }
+
+        .dropdown.show .dropdown-toggle::after {
+            transform: rotate(180deg);
+        }
+
+        /* Content Area */
+        .main-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            min-height: calc(100vh - var(--nav-height) - 100px);
+        }
+
+        /* Minimal Buttons */
+        .btn-lean {
+            padding: 0.6rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn-lean-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-lean-primary:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        .btn-lean-outline {
+            border-color: var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-lean-outline:hover {
+            background: var(--bg-alt);
+            border-color: #ccc;
+        }
+
+        /* Footer */
+        .footer-lean {
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0;
+            margin-top: 4rem;
+            background: var(--bg-alt);
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content-custom {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 28px;
+            width: 95%;
+            max-width: 440px;
+            position: relative;
+            box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.3);
+            transform: translateY(20px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .modal-overlay.active .modal-content-custom {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem 0.75rem;
+        }
+
+        .modal-body-custom {
+            padding: 0.5rem 2rem 2rem;
+        }
+
+        .form-label-compact {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.35rem;
+            opacity: 0.8;
+            color: var(--primary);
+        }
+
+        .form-control-glass {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 14px;
+            padding: 0.6rem 1rem;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .btn-otp {
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.4rem 0.8rem;
+            white-space: nowrap;
+        }
+
+        /* Utilities */
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        @@media (max-width: 992px) {
+            .nav-menu {
+                display: none; /* Mobile menu logic can be added later */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar-custom">
+        <div class="navbar-container">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                ACCESS <span>ORGANIZER</span>
+            </a>
+
+            <div class="nav-menu">
+                <a class="nav-link-custom @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")" asp-controller="Home" asp-action="Index">หน้าแรก</a>
+                <a class="nav-link-custom @(ViewContext.RouteData.Values["action"]?.ToString() == "Services" ? "active" : "")" asp-controller="Home" asp-action="Services">บริการของเรา</a>
+                <a class="nav-link-custom @(ViewContext.RouteData.Values["action"]?.ToString() == "About" ? "active" : "")" asp-controller="Home" asp-action="About">เกี่ยวกับเรา</a>
+                <a class="nav-link-custom @(ViewContext.RouteData.Values["action"]?.ToString() == "Contact" ? "active" : "")" asp-controller="Home" asp-action="Contact">ติดต่อเรา</a>
+                
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <div class="dropdown">
+                            <a class="nav-link-custom dropdown-toggle border-0 bg-transparent" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-shield-lock me-1"></i>จัดการระบบ
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Dashboard" asp-action="Index"><i class="bi bi-speedometer2"></i>แดชบอร์ด</a></li>
+                                <li><a class="dropdown-item" asp-controller="User" asp-action="UserList"><i class="bi bi-people"></i>จัดการผู้ใช้</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" asp-controller="Event" asp-action="Index"><i class="bi bi-calendar-event"></i>รายการอีเว้นท์</a></li>
+                                <li><a class="dropdown-item" asp-controller="Event" asp-action="Create"><i class="bi bi-calendar-plus"></i>เพิ่มอีเว้นท์ใหม่</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" asp-controller="Event" asp-action="SalesReport"><i class="bi bi-graph-up-arrow"></i>รายงานยอดขาย</a></li>
+                                <li><a class="dropdown-item" asp-controller="Promotion" asp-action="Manage"><i class="bi bi-tags"></i>จัดการโปรโมชั่น</a></li>
+                            </ul>
+                        </div>
+                    }
+                    else if (User.IsInRole("Shop"))
+                    {
+                        <div class="dropdown">
+                            <a class="nav-link-custom dropdown-toggle border-0 bg-transparent" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-shop me-1"></i>เมนูร้านค้า
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Shop" asp-action="Index"><i class="bi bi-speedometer2"></i>แดชบอร์ด</a></li>
+                                <li><a class="dropdown-item" asp-controller="Promotion" asp-action="Index"><i class="bi bi-gift"></i>โปรโมชั่น</a></li>
+                                <li><a class="dropdown-item" asp-controller="Shop" asp-action="Payment"><i class="bi bi-credit-card"></i>ระบบชำระเงิน</a></li>
+                            </ul>
+                        </div>
+                    }
+                    else if (User.IsInRole("Marketing"))
+                    {
+                        <a class="nav-link-custom" asp-controller="Home" asp-action="Pricing">แผนการตลาด</a>
+                    }
+                }
+            </div>
+
+            <div class="nav-actions">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="dropdown">
+                        <a class="user-profile-btn dropdown-toggle border-0" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="user-avatar">
+                                @(User.Identity?.Name?.Substring(0, 1).ToUpper() ?? "U")
+                            </div>
+                            <span class="fw-bold small d-none d-lg-inline">@User.Identity?.Name</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile"><i class="bi bi-person-circle"></i>ข้อมูลส่วนตัว</a></li>
+                            <li><a class="dropdown-item" asp-controller="Home" asp-action="Promotions"><i class="bi bi-gift"></i>โปรโมชั่นของฉัน</a></li>
+                            <li><a class="dropdown-item" asp-controller="Booking" asp-action="History"><i class="bi bi-clock-history"></i>ประวัติการซื้อ</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" asp-controller="Account" asp-action="Logout"><i class="bi bi-box-arrow-right"></i>ออกจากระบบ</a></li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <button onclick="openModal('loginModal')" class="btn-lean btn-lean-outline border-0">เข้าสู่ระบบ</button>
+                    <button onclick="openModal('registerModal')" class="btn-lean btn-lean-primary rounded-pill px-4">สมัครสมาชิก</button>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer-lean text-muted">
+        <div class="footer-container">
+            <div>
+                <div class="brand mb-2" style="font-size: 1.2rem;">ACCESS <span>ORGANIZER</span></div>
+                <p class="small mb-0">&copy; 2026 Professional Event Management. All rights reserved.</p>
+            </div>
+            <div class="d-flex gap-4">
+                <a asp-controller="Home" asp-action="Privacy" class="text-decoration-none text-muted small">Privacy Policy</a>
+                <a href="#" class="text-decoration-none text-muted small">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content-custom">
+            <div class="modal-header-custom">
+                <h3 class="fw-bold mb-0">เข้าสู่ระบบ</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <div class="modal-body-custom">
+                <form asp-controller="Account" asp-action="Login" method="post">
+                    <div class="mb-3">
+                        <label class="form-label small text-uppercase fw-bold opacity-75">ชื่อผู้ใช้</label>
+                        <input type="text" name="username" class="form-control form-control-glass" placeholder="Username" required />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small text-uppercase fw-bold opacity-75">รหัสผ่าน</label>
+                        <input type="password" name="password" class="form-control form-control-glass" placeholder="Password" required />
+                        <div class="text-end mt-1">
+                            <a href="javascript:void(0)" onclick="switchToForgot()" class="text-muted small text-decoration-none">ลืมรหัสผ่าน?</a>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-lean btn-lean-primary w-100 py-3 justify-content-center shadow-sm">เข้าสู่ระบบ</button>
+                </form>
+                <div class="text-center mt-4">
+                    <a href="javascript:void(0)" onclick="switchToRegister()" class="text-muted small text-decoration-none">ยังไม่มีบัญชี? <span class="text-primary fw-bold">สมัครสมาชิก</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotModal" class="modal-overlay">
+        <div class="modal-content-custom">
+            <div class="modal-header-custom">
+                <div class="d-flex flex-column">
+                    <h4 class="fw-bold mb-0">ลืมรหัสผ่าน</h4>
+                    <p class="text-muted small mb-0">กรุณากรอกอีเมลเพื่อรับรหัสรีเซ็ต</p>
+                </div>
+                <button class="close-btn" onclick="closeModal('forgotModal')">&times;</button>
+            </div>
+            <div class="modal-body-custom">
+                <form id="forgotForm">
+                    <div class="mb-3">
+                        <label class="form-label small text-uppercase fw-bold opacity-75">อีเมล</label>
+                        <div class="input-group">
+                            <input type="email" id="forgotEmail" class="form-control form-control-glass" placeholder="example@email.com" required />
+                            <button type="button" class="btn btn-outline-primary btn-otp" onclick="requestResetOTP()">ขอ OTP</button>
+                        </div>
+                    </div>
+                    
+                    <div id="resetOtpSection" class="mb-3" style="display: none;">
+                        <label class="form-label small text-uppercase fw-bold opacity-75 text-primary">รหัส OTP (6 หลัก)</label>
+                        <input type="text" id="resetOtp" class="form-control form-control-glass text-center fw-bold" maxlength="6" placeholder="0 0 0 0 0 0" />
+                        <button type="button" class="btn btn-primary w-100 mt-3 rounded-pill fw-bold" onclick="verifyResetOTP()">ยืนยันรหัส OTP</button>
+                    </div>
+
+                    <div id="newPasswordSection" style="display: none;">
+                        <div class="mb-3">
+                            <label class="form-label small text-uppercase fw-bold opacity-75">รหัสผ่านใหม่</label>
+                            <input type="password" id="newPassword" class="form-control form-control-glass" placeholder="New Password" required />
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small text-uppercase fw-bold opacity-75">ยืนยันรหัสผ่านใหม่</label>
+                            <input type="password" id="confirmNewPassword" class="form-control form-control-glass" placeholder="Confirm New Password" required />
+                        </div>
+                        <button type="button" class="btn btn-success w-100 py-3 rounded-pill fw-bold shadow-sm" onclick="submitNewPassword()">เปลี่ยนรหัสผ่านทันที</button>
+                    </div>
+                </form>
+                <div class="text-center mt-4">
+                    <a href="javascript:void(0)" onclick="switchToLoginFromForgot()" class="text-muted small text-decoration-none">กลับไป <span class="text-primary fw-bold">เข้าสู่ระบบ</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal-overlay">
+        <div class="modal-content-custom">
+            <div class="modal-header-custom">
+                <div class="d-flex flex-column">
+                    <h4 class="fw-bold mb-0">สมัครสมาชิก</h4>
+                    <p class="text-muted small mb-0">สร้างบัญชีใหม่ของคุณ</p>
+                </div>
+                <button class="close-btn" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <div class="modal-body-custom">
+                <form asp-controller="Account" asp-action="Register" method="post" id="registerForm">
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="form-label-compact">ชื่อ</label>
+                            <input name="FirstName" class="form-control form-control-glass" placeholder="First Name" required />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label-compact">นามสกุล</label>
+                            <input name="LastName" class="form-control form-control-glass" placeholder="Last Name" required />
+                        </div>
+                    </div>
+                    
+                    <div class="mb-2">
+                        <label class="form-label-compact">อีเมล</label>
+                        <div class="input-group">
+                            <input type="email" name="Email" id="regEmail" class="form-control form-control-glass" placeholder="example@email.com" required />
+                            <button type="button" class="btn btn-outline-primary btn-otp" onclick="requestOTP()">ขอ OTP</button>
+                        </div>
+                    </div>
+
+                    <div id="otpSection" class="mb-2" style="display: none;">
+                        <label class="form-label-compact text-primary">รหัส OTP (6 หลัก)</label>
+                        <input name="otp" class="form-control form-control-glass text-center fw-bold letter-spacing-2" placeholder="0 0 0 0 0 0" maxlength="6" />
+                        <div class="text-end mt-1">
+                            <small class="text-muted" id="otpTimer">ส่งรหัสอีกครั้งใน 60 วินาที</small>
+                        </div>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label-compact">ชื่อผู้ใช้</label>
+                        <input name="Username" class="form-control form-control-glass" placeholder="Username" required />
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label-compact">รหัสผ่าน</label>
+                            <input type="password" name="Password" class="form-control form-control-glass" placeholder="Password" required />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label-compact">ยืนยันรหัสผ่าน</label>
+                            <input type="password" name="confirmPassword" class="form-control form-control-glass" placeholder="Confirm" required />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-lean btn-lean-primary w-100 py-2 justify-content-center shadow-sm rounded-pill fw-bold">
+                        สมัครสมาชิก
+                    </button>
+                </form>
+                <div class="text-center mt-3">
+                    <a href="javascript:void(0)" onclick="switchToLogin()" class="text-muted small text-decoration-none">มีบัญชีอยู่แล้ว? <span class="text-primary fw-bold">เข้าสู่ระบบ</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    
+    <script>
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchToRegister() {
+            closeModal('loginModal');
+            setTimeout(() => openModal('registerModal'), 300);
+        }
+
+        function switchToLogin() {
+            closeModal('registerModal');
+            setTimeout(() => openModal('loginModal'), 300);
+        }
+
+        function switchToForgot() {
+            closeModal('loginModal');
+            setTimeout(() => openModal('forgotModal'), 300);
+        }
+
+        function switchToLoginFromForgot() {
+            closeModal('forgotModal');
+            setTimeout(() => openModal('loginModal'), 300);
+        }
+
+        // OTP Reset Password Functions
+        function requestResetOTP() {
+            const email = document.getElementById('forgotEmail').value;
+            if (!email) {
+                alert('กรุณากรอกอีเมลก่อนขอ OTP');
+                return;
+            }
+
+            const btn = document.querySelector('#forgotModal .btn-otp');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'กำลังส่ง...';
+
+            fetch('/Account/RequestResetOTP', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `email=${encodeURIComponent(email)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('resetOtpSection').style.display = 'block';
+                    alert(data.message);
+                } else {
+                    alert(data.message);
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                }
+            })
+            .catch(error => {
+                alert('เกิดข้อผิดพลาดในการเชื่อมต่อ');
+                btn.disabled = false;
+                btn.textContent = originalText;
+            });
+        }
+
+        function verifyResetOTP() {
+            const email = document.getElementById('forgotEmail').value;
+            const otp = document.getElementById('resetOtp').value;
+            
+            fetch('/Account/VerifyResetOTP', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `email=${encodeURIComponent(email)}&otp=${encodeURIComponent(otp)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('resetOtpSection').style.display = 'none';
+                    document.getElementById('newPasswordSection').style.display = 'block';
+                    document.getElementById('forgotEmail').disabled = true;
+                    document.querySelector('#forgotModal .btn-otp').style.display = 'none';
+                } else {
+                    alert(data.message);
+                }
+            });
+        }
+
+        function submitNewPassword() {
+            const email = document.getElementById('forgotEmail').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmNewPassword').value;
+
+            if (newPass !== confirmPass) {
+                alert('รหัสผ่านไม่ตรงกัน');
+                return;
+            }
+
+            fetch('/Account/ResetPassword', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `email=${encodeURIComponent(email)}&newPassword=${encodeURIComponent(newPass)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('เปลี่ยนรหัสผ่านสำเร็จ! กรุณาเข้าสู่ระบบด้วยรหัสผ่านใหม่');
+                    switchToLoginFromForgot();
+                    // Reset form
+                    document.getElementById('forgotForm').reset();
+                    document.getElementById('newPasswordSection').style.display = 'none';
+                    document.getElementById('forgotEmail').disabled = false;
+                    document.querySelector('#forgotModal .btn-otp').style.display = 'block';
+                } else {
+                    alert(data.message);
+                }
+            });
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeModal(event.target.id);
+            }
+        }
+
+        // Handle TempData messages
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginError = '@(TempData["LoginError"]?.ToString() ?? "")';
+            const registerSuccess = '@(TempData["RegisterSuccess"]?.ToString() ?? "")';
+            const registerError = '@(TempData["RegisterError"]?.ToString() ?? "")';
+
+            if (loginError) {
+                openModal('loginModal');
+                showAlert('loginModal', loginError, 'danger');
+            }
+            if (registerSuccess) {
+                openModal('loginModal');
+                showAlert('loginModal', registerSuccess, 'success');
+            }
+            if (registerError) {
+                openModal('registerModal');
+                showAlert('registerModal', registerError, 'danger');
+            }
+        });
+
+        function showAlert(modalId, message, type) {
+            const modalBody = document.querySelector(`#${modalId} .modal-body-custom`);
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show mb-3 small py-2`;
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="padding: 0.5rem;"></button>
+            `;
+            modalBody.prepend(alertDiv);
+        }
+
+        function requestOTP() {
+            const email = document.getElementById('regEmail').value;
+            if (!email) {
+                alert('กรุณากรอกอีเมลก่อนขอ OTP');
+                return;
+            }
+
+            const btn = document.querySelector('.btn-otp');
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'กำลังส่ง...';
+
+            // Send actual OTP request to server
+            fetch('/Account/RequestOTP', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `email=${encodeURIComponent(email)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('otpSection').style.display = 'block';
+                    let timeLeft = 60;
+                    const timerText = document.getElementById('otpTimer');
+                    
+                    const timer = setInterval(() => {
+                        timeLeft--;
+                        timerText.textContent = `ส่งรหัสอีกครั้งใน ${timeLeft} วินาที`;
+                        if (timeLeft <= 0) {
+                            clearInterval(timer);
+                            btn.disabled = false;
+                            btn.textContent = originalText;
+                            timerText.textContent = 'คุณสามารถขอรหัสใหม่ได้แล้ว';
+                        }
+                    }, 1000);
+                    
+                    alert(data.message);
+                } else {
+                    alert(data.message);
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์');
+                btn.disabled = false;
+                btn.textContent = originalText;
+            });
+        }
+    </script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

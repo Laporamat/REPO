@@ -1,0 +1,105 @@
+@model _66063709_poramat.Models.Transaction
+@{
+    ViewData["Title"] = "ตั๋วอิเล็กทรอนิกส์";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="ticket-card shadow-lg rounded-4 overflow-hidden bg-white">
+                <div class="ticket-header bg-primary text-white p-4 text-center position-relative">
+                    <h3 class="fw-bold mb-0">E-TICKET</h3>
+                    <p class="small mb-0 opacity-75">ACCESS ORGANIZER PROFESSIONAL</p>
+                    <!-- Decorative cutouts -->
+                    <div class="cutout-left"></div>
+                    <div class="cutout-right"></div>
+                </div>
+                
+                <div class="ticket-body p-5">
+                    <div class="text-center mb-4">
+                        <div class="qr-placeholder bg-light rounded-4 d-inline-flex align-items-center justify-content-center p-3 border mb-3">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=@Model.TicketCode" alt="Ticket QR" class="img-fluid" style="width: 180px;">
+                        </div>
+                        <h4 class="fw-bold text-dark letter-spacing-2">@Model.TicketCode</h4>
+                    </div>
+
+                    <div class="ticket-info border-top pt-4">
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <label class="small text-muted text-uppercase fw-bold mb-1">ชื่อกิจกรรม / Event</label>
+                                <h5 class="fw-bold text-dark">@(Model.Event?.Title ?? "General Event")</h5>
+                            </div>
+                            <div class="col-6">
+                                <label class="small text-muted text-uppercase fw-bold mb-1">วันที่ / Date</label>
+                                <div class="fw-bold">@(Model.Event?.Date ?? "-")</div>
+                            </div>
+                            <div class="col-6">
+                                <label class="small text-muted text-uppercase fw-bold mb-1">สถานที่ / Venue</label>
+                                <div class="fw-bold">@(Model.Event?.Location ?? "-")</div>
+                            </div>
+                            <div class="col-6">
+                                <label class="small text-muted text-uppercase fw-bold mb-1">ผู้ถือตั๋ว / Holder</label>
+                                <div class="fw-bold">@Model.Username</div>
+                            </div>
+                            <div class="col-6">
+                                <label class="small text-muted text-uppercase fw-bold mb-1">ประเภท / Type</label>
+                                <div class="fw-bold">General Admission</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ticket-footer bg-light p-4 text-center border-top border-dashed">
+                    <p class="small text-muted mb-3">กรุณาแสดง QR Code นี้แก่เจ้าหน้าที่เพื่อเข้างาน</p>
+                    <button onclick="window.print()" class="btn btn-outline-dark rounded-pill px-4 btn-sm no-print">
+                        <i class="bi bi-printer me-2"></i>พิมพ์ตั๋ว / บันทึกไฟล์
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4 no-print">
+                <a asp-action="History" class="text-decoration-none text-muted small">
+                    <i class="bi bi-arrow-left me-1"></i> กลับไปหน้าประวัติการจอง
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .ticket-card {
+        border: 1px solid #eee;
+    }
+    
+    .ticket-header {
+        border-bottom: 2px dashed #fff;
+    }
+
+    .cutout-left, .cutout-right {
+        position: absolute;
+        bottom: -15px;
+        width: 30px;
+        height: 30px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        z-index: 10;
+    }
+    
+    .cutout-left { left: -15px; }
+    .cutout-right { right: -15px; }
+
+    .border-dashed {
+        border-style: dashed !important;
+    }
+
+    .letter-spacing-2 {
+        letter-spacing: 2px;
+    }
+
+    @@media print {
+        .no-print { display: none !important; }
+        body { background: white !important; }
+        .container { padding: 0 !important; }
+        .ticket-card { box-shadow: none !important; border: 1px solid #ccc !important; }
+    }
+</style>

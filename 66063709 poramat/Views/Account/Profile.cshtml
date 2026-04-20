@@ -1,0 +1,57 @@
+@model _66063709_poramat.Models.User
+@{
+    ViewData["Title"] = "จัดการโปรไฟล์";
+}
+
+<div class="container-fluid px-0">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="mb-4">
+                <h2 class="fw-bold mb-0">โปรไฟล์ของฉัน</h2>
+                <p class="text-muted">จัดการข้อมูลส่วนตัวและรหัสผ่านของคุณ</p>
+            </div>
+
+            @if (TempData["ProfileSuccess"] != null)
+            {
+                <div class="alert alert-success border-0 shadow-sm mb-4">
+                    <i class="bi bi-check-circle-fill me-2"></i>@TempData["ProfileSuccess"]
+                </div>
+            }
+
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <form asp-action="Profile" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small text-uppercase fw-bold opacity-75">ชื่อ</label>
+                            <input asp-for="FirstName" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small text-uppercase fw-bold opacity-75">นามสกุล</label>
+                            <input asp-for="LastName" class="form-control" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small text-uppercase fw-bold opacity-75">อีเมล</label>
+                            <input asp-for="Email" class="form-control" type="email" required />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small text-uppercase fw-bold opacity-75">ชื่อผู้ใช้ (เปลี่ยนไม่ได้)</label>
+                            <input asp-for="Username" class="form-control bg-light" readonly />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small text-uppercase fw-bold opacity-75">สิทธิ์การใช้งาน</label>
+                            <input asp-for="Role" class="form-control bg-light" readonly />
+                        </div>
+                        <div class="col-12 pt-3 border-top mt-4">
+                            <label class="form-label small text-uppercase fw-bold text-primary">เปลี่ยนรหัสผ่านใหม่ (ปล่อยว่างถ้าไม่ต้องการเปลี่ยน)</label>
+                            <input type="password" name="newPassword" class="form-control" placeholder="ระบุรหัสผ่านใหม่" />
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-primary px-5 py-2 rounded-pill">บันทึกการเปลี่ยนแปลง</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,25 @@
+[Bb]in/
+[Oo]bj/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+appsettings.Development.json
+Presentation_CheatSheet.md
+66063709 poramat/bin/
+66063709 poramat/obj/
+6363.slnx
+6363.sln
+66063709 poramat.sln
+66063709 poramat/66063709 poramat.csproj.user
+66063709 poramat/obj/Debug/net10.0/66063709 poramat.AssemblyInfoInputs.cache
+66063709 poramat/obj/Debug/net10.0/66063709 poramat.assets.cache
+66063709 poramat/obj/Debug/net10.0/66063709 poramat.csproj.AssemblyReference.cache
+66063709 poramat/obj/Debug/net10.0/66063709 poramat.csproj.CoreCompileInputs.cache
+66063709 poramat/obj/Debug/net10.0/66063709 poramat.MvcApplicationPartsAssemblyInfo.cache
+66063709 poramat/obj/Debug/net10.0/66063709 poramat.RazorAssemblyInfo.cache
+66063709 poramat/obj/project.assets.json
+66063709 poramat/obj/project.nuget.cache
+66063709 poramat/obj/66063709 poramat.csproj.nuget.dgspec.json
+66063709 poramat/obj/66063709 poramat.csproj.nuget.g.props
+66063709 poramat/obj/66063709 poramat.csproj.nuget.g.targets

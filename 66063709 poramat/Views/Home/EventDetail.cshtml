@@ -1,0 +1,296 @@
+@model _66063709_poramat.Models.Event
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container py-5">
+    <div class="row g-5">
+        <!-- Event Content Left -->
+        <div class="col-lg-8">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb small text-uppercase fw-bold">
+                    <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none text-muted">หน้าแรก</a></li>
+                    <li class="breadcrumb-item active text-primary" aria-current="page">@Model.Category</li>
+                </ol>
+            </nav>
+
+            <h1 class="display-4 fw-bold mb-4">@Model.Title</h1>
+            
+            <!-- Hero Image -->
+            <div class="hero-container mb-5 rounded-4 overflow-hidden shadow-lg bg-light">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model.Title" class="w-100 h-100 object-fit-cover" onerror="this.src='https://via.placeholder.com/1200x600?text=No+Image'">
+                }
+                else
+                {
+                    <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted py-5">
+                        <i class="bi bi-image fs-1"></i>
+                    </div>
+                }
+                <div class="hero-overlay d-flex align-items-end p-4">
+                    <span class="badge bg-white text-primary px-3 py-2 rounded-pill fw-bold shadow-sm">
+                        <i class="bi bi-tag-fill me-1"></i> @Model.Category
+                    </span>
+                </div>
+            </div>
+
+            <!-- Tabs for Details -->
+            <ul class="nav nav-pills mb-4 bg-light p-1 rounded-pill" id="eventTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#about" type="button">รายละเอียด</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#schedule" type="button">กำหนดการ</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4" data-bs-toggle="pill" data-bs-target="#location" type="button">สถานที่ & ผังงาน</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="eventTabContent">
+                <!-- About Tab -->
+                <div class="tab-pane fade show active" id="about" role="tabpanel">
+                    <div class="detail-card p-4 rounded-4 bg-white border-0 shadow-sm mb-4">
+                        <h4 class="fw-bold mb-4 text-primary"><i class="bi bi-info-circle me-2"></i>เกี่ยวกับกิจกรรมนี้</h4>
+                        <div class="text-muted fs-5 lh-lg">
+                            @Model.Description
+                        </div>
+                        <hr class="my-4 opacity-5">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-box bg-primary-subtle text-primary me-3">
+                                        <i class="bi bi-person-badge fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="small text-muted text-uppercase fw-bold">ผู้จัดงาน</div>
+                                        <div class="fw-bold text-dark">@(string.IsNullOrEmpty(Model.Organizer) ? "Organizer Professional" : Model.Organizer)</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center">
+                                    <div class="icon-box bg-success-subtle text-success me-3">
+                                        <i class="bi bi-calendar-check fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="small text-muted text-uppercase fw-bold">สถานะกิจกรรม</div>
+                                        <div class="fw-bold text-dark">@Model.Status</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Tab -->
+                <div class="tab-pane fade" id="schedule" role="tabpanel">
+                    <div class="detail-card p-4 rounded-4 bg-white border-0 shadow-sm">
+                        <h4 class="fw-bold mb-4 text-primary"><i class="bi bi-clock-history me-2"></i>กำหนดการจัดงาน</h4>
+                        <div class="timeline">
+                            <div class="timeline-item pb-4 border-start ps-4 position-relative">
+                                <div class="dot bg-primary"></div>
+                                <div class="fw-bold text-primary mb-1">09:00 - 10:00 น.</div>
+                                <div class="text-dark fw-bold">เปิดลงทะเบียนเข้างาน</div>
+                                <div class="small text-muted">กรุณาเตรียมรหัสการจองและบัตรประชาชนให้พร้อม</div>
+                            </div>
+                            <div class="timeline-item pb-4 border-start ps-4 position-relative">
+                                <div class="dot bg-primary"></div>
+                                <div class="fw-bold text-primary mb-1">10:30 - 12:00 น.</div>
+                                <div class="text-dark fw-bold">พิธีเปิดกิจกรรมอย่างเป็นทางการ</div>
+                                <div class="small text-muted">รับฟังการบรรยายพิเศษจากแขกรับเชิญผู้ทรงเกียรติ</div>
+                            </div>
+                            <div class="timeline-item border-start ps-4 position-relative">
+                                <div class="dot bg-secondary"></div>
+                                <div class="fw-bold text-muted mb-1">13:00 น. เป็นต้นไป</div>
+                                <div class="text-dark fw-bold">เริ่มกิจกรรมตามบูธต่างๆ</div>
+                                <div class="small text-muted">สัมผัสประสบการณ์นวัตกรรมและโปรโมชั่นพิเศษมากมาย</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Tab -->
+                <div class="tab-pane fade" id="location" role="tabpanel">
+                    <div class="detail-card p-4 rounded-4 bg-white border-0 shadow-sm">
+                        <h4 class="fw-bold mb-3 text-primary"><i class="bi bi-geo-alt-fill me-2"></i>สถานที่จัดงาน</h4>
+                        <p class="text-muted mb-4 fs-5"><i class="bi bi-pin-map me-2"></i>@Model.Location</p>
+                        
+                        <h5 class="fw-bold mb-3 mt-5">แผนผังการจัดงาน (Floor Plan)</h5>
+                        <div class="floor-plan-container position-relative rounded-4 overflow-hidden border">
+                            <img src="@Model.FloorPlanImageUrl" alt="Floor Plan" class="w-100 h-auto">
+                            <!-- Interactive Markers -->
+                            <div class="marker bg-primary shadow-sm" style="top: 30%; left: 40%;" data-bs-toggle="tooltip" title="เวทีกลาง (Main Stage)"></div>
+                            <div class="marker bg-accent shadow-sm" style="top: 55%; left: 25%;" data-bs-toggle="tooltip" title="โซนแสดงสินค้า A"></div>
+                            <div class="marker bg-accent shadow-sm" style="top: 55%; left: 75%;" data-bs-toggle="tooltip" title="โซนแสดงสินค้า B"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Sidebar Right -->
+        <div class="col-lg-4">
+            <div class="booking-card-wrapper position-sticky" style="top: 100px;">
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="card-header bg-dark text-white p-4 border-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-0 fw-bold">จองตั๋วเข้างาน</h5>
+                                <p class="small mb-0 opacity-75">สัมผัสประสบการณ์สุดพิเศษ</p>
+                            </div>
+                            <div class="text-end">
+                                <div class="h3 fw-bold mb-0 text-primary">฿500</div>
+                                <div class="small opacity-75">ต่อท่าน</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-4 bg-white">
+                        <form asp-controller="Booking" asp-action="Ticket" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="eventId" value="@Model.Id" />
+                            
+                            <div class="info-item mb-4 p-3 bg-light rounded-3">
+                                <div class="row g-0 align-items-center">
+                                    <div class="col-2 text-center text-primary">
+                                        <i class="bi bi-calendar-event fs-4"></i>
+                                    </div>
+                                    <div class="col-10 ps-3">
+                                        <div class="small text-muted text-uppercase fw-bold" style="font-size: 0.65rem;">วันที่จัดงาน</div>
+                                        <div class="fw-bold small">@Model.Date</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-muted text-uppercase mb-2">เลือกจำนวนตั๋ว</label>
+                                <div class="quantity-picker d-flex align-items-center border rounded-3 p-2">
+                                    <button type="button" class="btn btn-light rounded-2 border-0" onclick="updateQty(-1)"><i class="bi bi-dash"></i></button>
+                                    <input type="number" name="quantity" id="ticketQty" class="form-control border-0 text-center fw-bold fs-4 bg-transparent" value="1" min="1" readonly />
+                                    <button type="button" class="btn btn-light rounded-2 border-0" onclick="updateQty(1)"><i class="bi bi-plus"></i></button>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4 px-1">
+                                <span class="fw-bold text-muted">รวมค่าใช้จ่ายทั้งหมด</span>
+                                <h4 class="fw-bold text-dark mb-0">฿<span id="totalDisplay">500</span>.00</h4>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center">
+                                <i class="bi bi-check2-circle me-2 fs-5"></i>จองและชำระเงิน
+                            </button>
+                        </form>
+                        
+                        <div class="mt-4 pt-4 border-top text-center">
+                            <p class="small text-muted mb-3">ต้องการเช่าพื้นที่บูธ? <a asp-controller="Shop" asp-action="Payment" class="text-primary fw-bold text-decoration-none">คลิกที่นี่</a></p>
+                            <div class="d-flex justify-content-center gap-2">
+                                <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 35px; height: 35px;"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 35px; height: 35px;"><i class="bi bi-twitter-x"></i></a>
+                                <a href="#" class="btn btn-sm btn-outline-secondary rounded-circle" style="width: 35px; height: 35px;"><i class="bi bi-link-45deg"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body { background-color: #f8f9fa; }
+    
+    .hero-container {
+        height: 450px;
+        position: relative;
+    }
+    
+    .hero-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 50%;
+        background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+    }
+    
+    .nav-pills .nav-link {
+        color: #6c757d;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    
+    .nav-pills .nav-link.active {
+        background-color: var(--accent) !important;
+        color: white !important;
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.2);
+    }
+    
+    .detail-card {
+        border: 1px solid rgba(0,0,0,0.03);
+    }
+    
+    .icon-box {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Timeline Styles */
+    .timeline-item .dot {
+        position: absolute;
+        left: -5px;
+        top: 0;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+    
+    .marker {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        border: 3px solid white;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    
+    .marker:hover { transform: scale(1.5); }
+    
+    .bg-accent { background-color: #ffc107; }
+
+    /* Quantity Picker */
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+        -webkit-appearance: none; margin: 0; 
+    }
+
+    .booking-card-wrapper {
+        transition: transform 0.3s ease;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        function updateQty(val) {
+            const input = document.getElementById('ticketQty');
+            const display = document.getElementById('totalDisplay');
+            let current = parseInt(input.value);
+            let next = current + val;
+            if (next < 1) next = 1;
+            input.value = next;
+            display.innerText = (next * 500).toLocaleString();
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            })
+        });
+    </script>
+}

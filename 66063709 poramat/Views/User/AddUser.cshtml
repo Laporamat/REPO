@@ -1,0 +1,81 @@
+@model _66063709_poramat.Models.User
+@{
+    ViewData["Title"] = "เพิ่มผู้ใช้ใหม่";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-primary text-white py-4 border-0 text-center">
+                    <h3 class="fw-bold mb-0">👤 เพิ่มผู้ใช้ใหม่</h3>
+                    <p class="mb-0 opacity-75 small">กรอกข้อมูลเพื่อสร้างบัญชีผู้ใช้งานในระบบ</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger border-0 shadow-sm rounded-3 mb-4 d-flex align-items-center">
+                            <i class="bi bi-exclamation-octagon-fill me-2 fs-5"></i>
+                            <div>@ViewBag.Error</div>
+                        </div>
+                    }
+
+                    <form asp-action="AddUser" method="post">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="FirstName" class="form-label small fw-bold text-muted text-uppercase">ชื่อ</label>
+                                <input asp-for="FirstName" class="form-control form-control-lg bg-light border-0 rounded-3" placeholder="First Name" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="LastName" class="form-label small fw-bold text-muted text-uppercase">นามสกุล</label>
+                                <input asp-for="LastName" class="form-control form-control-lg bg-light border-0 rounded-3" placeholder="Last Name" required />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label small fw-bold text-muted text-uppercase">อีเมล</label>
+                            <input asp-for="Email" type="email" class="form-control form-control-lg bg-light border-0 rounded-3" placeholder="email@example.com" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Username" class="form-label small fw-bold text-muted text-uppercase">ชื่อผู้ใช้</label>
+                            <input asp-for="Username" class="form-control form-control-lg bg-light border-0 rounded-3" placeholder="Username" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label small fw-bold text-muted text-uppercase">รหัสผ่าน</label>
+                            <input asp-for="Password" type="password" class="form-control form-control-lg bg-light border-0 rounded-3" placeholder="Password" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Role" class="form-label small fw-bold text-muted text-uppercase">บทบาท</label>
+                            <select asp-for="Role" class="form-select form-select-lg bg-light border-0 rounded-3">
+                                <option value="User">User (ผู้ใช้ทั่วไป)</option>
+                                <option value="Shop">Shop (ร้านค้า)</option>
+                                <option value="Marketing">Marketing (การตลาด)</option>
+                                <option value="Admin">Admin (ผู้ดูแลระบบ)</option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-5">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm">
+                                <i class="bi bi-check-circle-fill me-2"></i>บันทึกข้อมูลผู้ใช้
+                            </button>
+                            <a asp-action="UserList" class="btn btn-link text-muted text-decoration-none small">
+                                <i class="bi bi-arrow-left me-1"></i>กลับไปหน้ารายชื่อ
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus, .form-select:focus {
+        background-color: #fff !important;
+        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+        border: 1px solid rgba(13, 110, 253, 0.2) !important;
+    }
+</style>

@@ -1,0 +1,242 @@
+@using _66063709_poramat.Models
+@{
+    ViewData["Title"] = "ชำระเงิน";
+    var ev = ViewBag.Event as Event;
+    var quantity = (int)ViewBag.Quantity;
+    var totalAmount = (decimal)ViewBag.TotalAmount;
+}
+
+@if (ev == null)
+{
+    <div class="container py-5 text-center">
+        <h3>ไม่พบข้อมูลอีเว้นท์</h3>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">กลับหน้าแรก</a>
+    </div>
+}
+else
+{
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="row g-0">
+                    <!-- Order Summary -->
+                    <div class="col-md-5 bg-light p-4 p-md-5 border-end">
+                        <h4 class="fw-bold mb-4">สรุปรายการจอง</h4>
+                        <div class="d-flex align-items-center mb-4">
+                            <img src="@(ev.ImageUrl ?? "https://via.placeholder.com/150")" class="rounded-3 shadow-sm me-3" style="width: 80px; height: 80px; object-fit: cover;" />
+                            <div>
+                                <h6 class="fw-bold mb-1">@ev.Title</h6>
+                                <p class="small text-muted mb-0">@ev.Date</p>
+                            </div>
+                        </div>
+                        <hr class="opacity-10">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">ราคาตั๋ว</span>
+                            <span>฿@((ev.Price > 0 ? ev.Price : 500).ToString("N2")) x @quantity</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">ค่าธรรมเนียม</span>
+                            <span class="text-success">ฟรี</span>
+                        </div>
+                        <div id="promoRow" class="d-flex justify-content-between mb-2 d-none">
+                            <span class="text-muted">ส่วนลด</span>
+                            <span class="text-danger" id="discountValue">-฿0.00</span>
+                        </div>
+                        <hr class="opacity-10">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold">ยอดรวมสุทธิ</h5>
+                            <h3 class="fw-bold text-primary" id="finalAmountDisplay">฿@totalAmount.ToString("N2")</h3>
+                        </div>
+
+                        <!-- Promotion Code Input -->
+                        <div class="mt-4 pt-3 border-top">
+                            <label class="form-label small fw-bold text-muted">รหัสโปรโมชั่น</label>
+                            <div class="input-group mb-3">
+                                <input type="text" id="promoCodeInput" class="form-control rounded-start-3" placeholder="ระบุโค้ดส่วนลด" />
+                                <button class="btn btn-dark rounded-end-3 px-3" type="button" id="applyPromoBtn">ใช้โค้ด</button>
+                            </div>
+                            <div id="promoMessage" class="small mt-1"></div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="col-md-7 p-4 p-md-5 bg-white">
+                        <h4 class="fw-bold mb-4 text-center text-md-start">เลือกช่องทางการชำระเงิน</h4>
+                        
+                        <div class="payment-tabs mb-4">
+                            <ul class="nav nav-pills nav-fill bg-light p-1 rounded-pill" id="paymentTab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active rounded-pill px-4" id="qr-tab" data-bs-toggle="pill" data-bs-target="#qr-pay" type="button" role="tab">
+                                        <i class="bi bi-qr-code me-2"></i>Thai QR
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link rounded-pill px-4" id="card-tab" data-bs-toggle="pill" data-bs-target="#card-pay" type="button" role="tab">
+                                        <i class="bi bi-credit-card me-2"></i>Credit Card
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="tab-content" id="paymentTabContent">
+                            <!-- QR Payment -->
+                            <div class="tab-pane fade show active" id="qr-pay" role="tabpanel">
+                                <div class="text-center py-4">
+                                    <img id="qrImage" src="https://promptpay.io/0636487135/@totalAmount.00.png" class="img-fluid mb-3 border p-2 bg-white rounded-3 shadow-sm" style="max-width: 250px;" />
+                                    <div class="small text-muted mb-4">
+                                        <p class="mb-1">สแกน QR Code ด้วยแอปธนาคารเพื่อชำระเงิน</p>
+                                        <p class="fw-bold text-dark">หมายเลขพร้อมเพย์: 063-648-7135</p>
+                                        <p class="fw-bold text-dark">ชื่อบัญชี: ACCESS ORGANIZER CO., LTD.</p>
+                                    </div>
+                                    <form asp-action="ConfirmPayment" method="post" class="paymentForm">
+                                        <input type="hidden" name="eventId" value="@ev.Id" />
+                                        <input type="hidden" name="quantity" value="@quantity" />
+                                        <input type="hidden" name="amount" value="@totalAmount" class="baseAmount" />
+                                        <input type="hidden" name="discount" value="0" class="discountInput" />
+                                        <input type="hidden" name="promotionId" value="" class="promoIdInput" />
+                                        <input type="hidden" name="paymentMethod" value="QR" />
+                                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow-sm">
+                                            ยืนยันการชำระเงิน (แจ้งโอน)
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Card Payment -->
+                            <div class="tab-pane fade" id="card-pay" role="tabpanel">
+                                <form asp-action="ConfirmPayment" method="post" id="cardForm" class="paymentForm">
+                                    <input type="hidden" name="eventId" value="@ev.Id" />
+                                    <input type="hidden" name="quantity" value="@quantity" />
+                                    <input type="hidden" name="amount" value="@totalAmount" class="baseAmount" />
+                                    <input type="hidden" name="discount" value="0" class="discountInput" />
+                                    <input type="hidden" name="promotionId" value="" class="promoIdInput" />
+                                    <input type="hidden" name="paymentMethod" value="CreditCard" />
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold text-muted">ชื่อบนบัตร</label>
+                                        <input type="text" class="form-control rounded-3" placeholder="FULL NAME" required />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small fw-bold text-muted">หมายเลขบัตร</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control rounded-3 card-number-input" placeholder="0000 0000 0000 0000" maxlength="19" required />
+                                            <span class="input-group-text bg-transparent border-0"><i class="bi bi-credit-card-2-front"></i></span>
+                                        </div>
+                                    </div>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-6">
+                                            <label class="form-label small fw-bold text-muted">วันหมดอายุ (MM/YY)</label>
+                                            <input type="text" class="form-control rounded-3 expiry-input" placeholder="MM/YY" maxlength="5" required />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label small fw-bold text-muted">CVV</label>
+                                            <input type="text" class="form-control rounded-3" placeholder="123" maxlength="3" required />
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow-sm btn-card-pay">
+                                        ชำระเงินด้วยบัตร <span class="final-amount-text">฿@totalAmount.ToString("N2")</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a asp-controller="Home" asp-action="EventDetail" asp-route-id="@ev.Id" class="text-muted text-decoration-none small">
+                    <i class="bi bi-arrow-left me-1"></i> ยกเลิกและกลับไปหน้ากิจกรรม
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            let currentTotal = @totalAmount;
+
+            $('#applyPromoBtn').click(function() {
+                const code = $('#promoCodeInput').val();
+                if (!code) return;
+
+                const token = $('input[name="__RequestVerificationToken"]').val();
+
+                $.ajax({
+                    url: '/Booking/ApplyPromotion',
+                    type: 'POST',
+                    data: {
+                        code: code,
+                        currentAmount: @totalAmount,
+                        __RequestVerificationToken: token
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $('#promoRow').removeClass('d-none');
+                            $('#discountValue').text('-฿' + response.discount.toLocaleString(undefined, {minimumFractionDigits: 2}));
+                            $('#finalAmountDisplay').text('฿' + response.finalAmount.toLocaleString(undefined, {minimumFractionDigits: 2}));
+                            $('.final-amount-text').text('฿' + response.finalAmount.toLocaleString(undefined, {minimumFractionDigits: 2}));
+                            
+                            // Update hidden inputs
+                            $('.discountInput').val(response.discount);
+                            $('.promoIdInput').val(response.promoId);
+                            
+                            // Update QR Code
+                            $('#qrImage').attr('src', `https://promptpay.io/0636487135/${response.finalAmount.toFixed(2)}.png`);
+                            
+                            $('#promoMessage').text(response.message).removeClass('text-danger').addClass('text-success');
+                            $('#applyPromoBtn').prop('disabled', true);
+                            $('#promoCodeInput').prop('readonly', true);
+                        } else {
+                            $('#promoMessage').text(response.message).removeClass('text-success').addClass('text-danger');
+                        }
+                    }
+                });
+            });
+
+            // Card Number Formatting
+            $('.card-number-input').on('input', function(e) {
+                let val = e.target.value.replace(/\D/g, '');
+                let formatted = val.match(/.{1,4}/g)?.join(' ') || '';
+                e.target.value = formatted;
+            });
+
+            // Expiry Formatting
+            $('.expiry-input').on('input', function(e) {
+                let val = e.target.value.replace(/\D/g, '');
+                if (val.length >= 2) {
+                    e.target.value = val.slice(0, 2) + '/' + val.slice(2, 4);
+                } else {
+                    e.target.value = val;
+                }
+            });
+
+            // Loading state simulation
+            $('.paymentForm').on('submit', function() {
+                const btn = $(this).find('button[type="submit"]');
+                const originalText = btn.html();
+                btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2"></span> กำลังประมวลผล...');
+            });
+        });
+    </script>
+}
+
+<style>
+    .payment-tabs .nav-link {
+        color: var(--text-muted);
+        font-weight: 600;
+        border: none;
+        padding: 0.8rem 1.5rem;
+    }
+    .payment-tabs .nav-link.active {
+        background-color: #fff !important;
+        color: var(--accent) !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .form-control:focus {
+        box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+        border-color: rgba(13, 110, 253, 0.5);
+    }
+</style>

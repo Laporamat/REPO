@@ -1,0 +1,102 @@
+@{
+    ViewData["Title"] = "บริการของเรา - ACCESS ORGANIZER";
+}
+
+<div class="container-fluid px-0">
+    <!-- Hero Section -->
+    <div class="py-5 mb-5 text-center">
+        <h1 class="display-3 fw-bold mb-3">OUR <span>SERVICES</span></h1>
+        <p class="lead text-muted mx-auto" style="max-width: 800px;">
+            เรามอบบริการจัดการอีเว้นท์ที่ครอบคลุมทุกมิติ ตั้งแต่การวางแผนเชิงกลยุทธ์ไปจนถึงการดำเนินงานในวันจริง เพื่อให้งานของคุณสมบูรณ์แบบที่สุด
+        </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="row g-5 mb-5">
+        <div class="col-md-6 col-lg-4">
+            <div class="service-card p-4 h-100 border transition-hover">
+                <div class="fs-1 text-primary mb-4"><i class="bi bi-megaphone"></i></div>
+                <h3 class="fw-bold mb-3">Event Planning</h3>
+                <p class="text-muted leading-relaxed">
+                    วางแผนและออกแบบคอนเซปต์งานอีเว้นท์ให้ตอบโจทย์กลุ่มเป้าหมายและสื่อสารตัวตนของแบรนด์ได้อย่างชัดเจน
+                </p>
+                <ul class="list-unstyled mt-4 small text-muted">
+                    <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> Concept Development</li>
+                    <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> Budget Management</li>
+                    <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> Project Timeline</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="service-card p-4 h-100 border transition-hover">
+                <div class="fs-1 text-primary mb-4"><i class="bi bi-layers"></i></div>
+                <h3 class="fw-bold mb-3">Exhibition & Booth</h3>
+                <p class="text-muted leading-relaxed">
+                    ออกแบบและก่อสร้างบูธนิทรรศการที่โดดเด่น ดึงดูดสายตา พร้อมระบบจัดการพื้นที่ที่มีประสิทธิภาพ
+                </p>
+                <ul class="list-unstyled mt-4 small text-muted">
+                    <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> Custom Booth Design</li>
+                    <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> Construction & Setup</li>
+                    <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> Floor Plan Management</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="service-card p-4 h-100 border transition-hover">
+                <div class="fs-1 text-primary mb-4"><i class="bi bi-laptop"></i></div>
+                <h3 class="fw-bold mb-3">Digital Solution</h3>
+                <p class="text-muted leading-relaxed">
+                    นำเทคโนโลยีมาปรับใช้ในงาน เช่น ระบบลงทะเบียนออนไลน์, แอปพลิเคชันสำหรับงานกิจกรรม และ Interactive Media
+                </p>
+                <ul class="list-unstyled mt-4 small text-muted">
+                    <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> Online Registration</li>
+                    <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> QR Code System</li>
+                    <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> Event Analytics</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Us Section -->
+    <div class="py-5 border-top">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <h2 class="section-title mb-4">WHY CHOOSE US?</h2>
+                <div class="mb-4">
+                    <h5 class="fw-bold mb-2">Expert Team</h5>
+                    <p class="text-muted">ทีมงานมืออาชีพที่มีประสบการณ์กว่า 10 ปี พร้อมแก้ปัญหาเฉพาะหน้าได้อย่างรวดเร็ว</p>
+                </div>
+                <div class="mb-4">
+                    <h5 class="fw-bold mb-2">Attention to Detail</h5>
+                    <p class="text-muted">เราให้ความสำคัญกับทุกรายละเอียดเล็กๆ เพื่อให้งานออกมาสมบูรณ์แบบที่สุด</p>
+                </div>
+                <div class="mb-0">
+                    <h5 class="fw-bold mb-2">Full Service</h5>
+                    <p class="text-muted">ให้บริการแบบ One-Stop Service ตั้งแต่เริ่มวางแผนจนจบงาน</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="bg-light p-5 rounded-4 text-center shadow-sm border">
+                    <h3 class="fw-bold mb-4">พร้อมปรึกษาโปรเจกต์ของคุณ?</h3>
+                    <p class="text-muted mb-4">เราพร้อมให้คำปรึกษาและออกแบบงานอีเว้นท์ที่ตรงใจคุณที่สุด</p>
+                    <a asp-action="Contact" class="btn-lean btn-lean-primary py-3 px-5 shadow-lg">คุยกับทีมงานตอนนี้</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .service-card {
+        background: #fff;
+        transition: all 0.3s ease;
+    }
+    .service-card:hover {
+        border-color: var(--accent) !important;
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .leading-relaxed { line-height: 1.8; }
+    h1 span { color: var(--accent); }
+    .bg-light { background-color: #fafafa !important; }
+</style>

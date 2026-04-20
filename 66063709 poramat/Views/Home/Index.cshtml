@@ -1,0 +1,214 @@
+@model IEnumerable<_66063709_poramat.Models.Event>
+@{
+    ViewData["Title"] = "Professional Event Management";
+}
+
+@if (TempData["SetupSuccess"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm mb-4 m-3" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>@TempData["SetupSuccess"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="container-fluid px-0">
+    <!-- Hero Section -->
+    <div class="hero-minimal py-5 mb-5 text-center">
+        <h1 class="display-3 fw-bold mb-3">EXPERIENCE THE <span>EXCEPTIONAL</span></h1>
+        <p class="lead text-muted mx-auto" style="max-width: 700px;">
+            เราคือผู้นำด้านการจัดงานอีเว้นท์ระดับมืออาชีพ สร้างสรรค์ประสบการณ์ที่น่าจดจำด้วยนวัตกรรมและการจัดการที่ไร้รอยต่อ
+        </p>
+        <div class="mt-4 d-flex justify-content-center gap-3">
+            <a href="#events" class="btn-lean btn-lean-primary py-3 px-5">ดูอีเว้นท์ทั้งหมด</a>
+            <a href="#" class="btn-lean btn-lean-outline py-3 px-5">บริการของเรา</a>
+        </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="row g-0 py-5 border-top border-bottom mb-5 text-center bg-light">
+        <div class="col-md-3 border-end">
+            <div class="h2 fw-bold mb-0">500+</div>
+            <div class="small text-muted text-uppercase tracking-wider">Events Managed</div>
+        </div>
+        <div class="col-md-3 border-end">
+            <div class="h2 fw-bold mb-0">100k+</div>
+            <div class="small text-muted text-uppercase tracking-wider">Attendees</div>
+        </div>
+        <div class="col-md-3 border-end">
+            <div class="h2 fw-bold mb-0">50+</div>
+            <div class="small text-muted text-uppercase tracking-wider">Top Brands</div>
+        </div>
+        <div class="col-md-3">
+            <div class="h2 fw-bold mb-0">10+</div>
+            <div class="small text-muted text-uppercase tracking-wider">Years Exp</div>
+        </div>
+    </div>
+
+    <!-- Event Section -->
+    <div id="events" class="py-5">
+        <div class="row g-4 mb-5">
+            <div class="col-md-8">
+                <h2 class="section-title mb-1">UPCOMING EVENTS</h2>
+                <p class="text-muted mb-0">ค้นหาอีเว้นท์ที่คุณสนใจและร่วมสร้างประสบการณ์ใหม่ไปกับเรา</p>
+            </div>
+            <div class="col-md-4">
+                <form asp-action="Index" method="get" class="d-flex gap-2">
+                    <input type="text" name="search" class="form-control" placeholder="ค้นหาชื่องาน..." value="@Context.Request.Query["search"]" />
+                    <button type="submit" class="btn btn-dark px-4"><i class="bi bi-search"></i></button>
+                    @if (!string.IsNullOrEmpty(Context.Request.Query["search"]) || !string.IsNullOrEmpty(Context.Request.Query["category"]))
+                    {
+                        <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-x-lg"></i></a>
+                    }
+                </form>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <div class="d-flex gap-2 flex-wrap">
+                <a asp-action="Index" class="btn btn-sm @(string.IsNullOrEmpty(Context.Request.Query["category"]) ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">ทั้งหมด</a>
+                <a asp-action="Index" asp-route-category="Exhibition" class="btn btn-sm @(Context.Request.Query["category"] == "Exhibition" ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">นิทรรศการ</a>
+                <a asp-action="Index" asp-route-category="Concert" class="btn btn-sm @(Context.Request.Query["category"] == "Concert" ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">คอนเสิร์ต</a>
+                <a asp-action="Index" asp-route-category="Tech" class="btn btn-sm @(Context.Request.Query["category"] == "Tech" ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">เทคโนโลยี</a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var ev in Model)
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <a asp-controller="Home" asp-action="EventDetail" asp-route-id="@ev.Id" class="text-decoration-none text-dark card-event-lean">
+                        <div class="img-wrapper mb-3 overflow-hidden bg-light">
+                            @if (!string.IsNullOrEmpty(ev.ImageUrl))
+                            {
+                                <img src="@ev.ImageUrl" alt="@ev.Title" class="w-100 h-100 object-fit-cover transition-img" onerror="this.src='https://via.placeholder.com/800x600?text=No+Image'">
+                            }
+                            else
+                            {
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
+                                    <i class="bi bi-image fs-1"></i>
+                                </div>
+                            }
+                        </div>
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="small text-muted fw-bold text-uppercase tracking-widest">@ev.Category</span>
+                            <span class="badge rounded-0 bg-dark small">@ev.Status</span>
+                        </div>
+                        <h4 class="fw-bold mb-2">@ev.Title</h4>
+                        <div class="d-flex gap-3 text-muted small">
+                            <span><i class="bi bi-calendar3 me-1"></i> @ev.Date</span>
+                            <span><i class="bi bi-geo-alt me-1"></i> @ev.Location</span>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Promotion Modal -->
+@if (ViewBag.FeaturedPromotion != null)
+{
+    var promo = (_66063709_poramat.Models.Promotion)ViewBag.FeaturedPromotion;
+    <div class="modal fade" id="promoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="modal-header bg-primary text-white border-0 py-4 px-4 position-relative">
+                    <div class="text-center w-100">
+                        <i class="bi bi-stars fs-1 mb-2 d-block"></i>
+                        <h3 class="modal-title fw-bold mb-0" id="promoModalLabel">สิทธิพิเศษสำหรับคุณ!</h3>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white position-absolute end-0 top-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-5 text-center">
+                    <h2 class="fw-bold text-dark mb-3">@promo.Title</h2>
+                    <p class="text-muted mb-4 fs-5">@promo.Description</p>
+                    
+                    <div class="promo-code-container bg-light p-4 rounded-4 border border-dashed mb-4 position-relative">
+                        <div class="small text-muted mb-2 text-uppercase tracking-wider">รหัสส่วนลดของคุณคือ</div>
+                        <div class="h1 fw-bold text-primary mb-0" id="promoCodeDisplay">@promo.DiscountCode</div>
+                        <button class="btn btn-sm btn-outline-primary rounded-pill mt-3 px-4" onclick="copyPromoCode('@promo.DiscountCode')">
+                            <i class="bi bi-clipboard me-2"></i>คัดลอกรหัส
+                        </button>
+                    </div>
+
+                    <div class="small text-muted">
+                        <i class="bi bi-clock me-1"></i> โปรโมชั่นนี้ใช้ได้ถึง @promo.EndDate.ToString("dd MMM yyyy")
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-4 bg-light d-flex justify-content-center">
+                    <button type="button" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow-sm" data-bs-dismiss="modal">รับทราบสิทธิ์</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @section Scripts {
+        <script>
+            $(document).ready(function() {
+                // ตรวจสอบว่าวันนี้แสดง Pop-up ไปหรือยัง (ป้องกันการแสดงบ่อยเกินไป)
+                const lastShown = localStorage.getItem('promoLastShown');
+                const today = new Date().toDateString();
+
+                if (lastShown !== today) {
+                    var myModal = new bootstrap.Modal(document.getElementById('promoModal'));
+                    myModal.show();
+                    localStorage.setItem('promoLastShown', today);
+                }
+            });
+
+            function copyPromoCode(code) {
+                navigator.clipboard.writeText(code).then(function() {
+                    const btn = event.currentTarget;
+                    const originalHtml = btn.innerHTML;
+                    btn.innerHTML = '<i class="bi bi-check2 me-2"></i>คัดลอกแล้ว!';
+                    btn.classList.remove('btn-outline-primary');
+                    btn.classList.add('btn-success');
+                    setTimeout(() => {
+                        btn.innerHTML = originalHtml;
+                        btn.classList.remove('btn-success');
+                        btn.classList.add('btn-outline-primary');
+                    }, 2000);
+                });
+            }
+        </script>
+    }
+}
+
+<style>
+    .hero-minimal h1 span {
+        color: var(--accent);
+    }
+    .tracking-wider { letter-spacing: 0.1em; }
+    .tracking-widest { letter-spacing: 0.2em; }
+    
+    .card-event-lean {
+        display: block;
+        transition: all 0.3s ease;
+    }
+    
+    .img-wrapper {
+        height: 280px;
+        background: #eee;
+        position: relative;
+    }
+    
+    .transition-img {
+        transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    
+    .card-event-lean:hover .transition-img {
+        transform: scale(1.05);
+    }
+    
+    .card-event-lean:hover h4 {
+        color: var(--accent);
+    }
+
+    .object-fit-cover {
+        object-fit: cover;
+    }
+
+    .bg-light {
+        background-color: #fafafa !important;
+    }
+</style>

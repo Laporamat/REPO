@@ -1,0 +1,71 @@
+@model IEnumerable<_66063709_poramat.Models.Promotion>
+@{
+    ViewData["Title"] = "โปรโมชั่นสำหรับบูธ";
+}
+
+<div class="container-fluid px-0">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-0">โปรโมชั่นที่ได้รับ</h2>
+        <p class="text-muted">รายการสิทธิพิเศษและโปรโมชั่นจาก Admin สำหรับบูธของคุณ</p>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <div class="display-1 text-light mb-4"><i class="bi bi-megaphone"></i></div>
+            <h4 class="text-muted">ยังไม่มีโปรโมชั่นใหม่ในขณะนี้</h4>
+            <p class="text-muted">โปรดติดตามข่าวสารจากทาง Admin อีกครั้ง</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var promo in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden promotion-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="badge bg-primary px-3 py-2">Promotion</span>
+                                <div class="text-muted small">
+                                    <i class="bi bi-clock me-1"></i> หมดเขต @promo.EndDate.ToString("dd MMM yyyy")
+                                </div>
+                            </div>
+                            
+                            <h4 class="fw-bold mb-3 text-dark">@promo.Title</h4>
+                            <p class="text-muted mb-4" style="min-height: 80px;">@promo.Description</p>
+                            
+                            @if (!string.IsNullOrEmpty(promo.DiscountCode))
+                            {
+                                <div class="bg-light p-3 rounded-3 border border-dashed text-center mb-4">
+                                    <div class="small text-muted mb-1">ใช้รหัสส่วนลด:</div>
+                                    <div class="h4 fw-bold text-primary mb-0 letter-spacing-2">@promo.DiscountCode</div>
+                                </div>
+                            }
+
+                            <div class="d-grid mt-auto">
+                                <a asp-controller="Shop" asp-action="Payment" class="btn btn-outline-primary py-2">
+                                    ใช้สิทธิ์ตอนนี้
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .letter-spacing-2 { letter-spacing: 2px; }
+    .promotion-card {
+        transition: transform 0.3s ease, shadow 0.3s ease;
+    }
+    .promotion-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+    }
+    .border-dashed {
+        border-style: dashed !important;
+    }
+</style>
